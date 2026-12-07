@@ -167,3 +167,13 @@ grid.addEventListener("click", (event) => {
 })
 
 start()
+
+// Offline banner
+const offlineBanner = document.querySelector("#offline-banner")
+offlineBanner.hidden = navigator.onLine
+window.addEventListener("offline", () => {
+  offlineBanner.hidden = false
+})
+window.addEventListener("online", () => {
+  offlineBanner.hidden = true
+})

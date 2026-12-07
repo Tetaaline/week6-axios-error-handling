@@ -1,4 +1,5 @@
 import axios from "axios"
+import { getErrorMessage } from "./errors.js"
 
 export const client = axios.create({
   baseURL: "https://dummyjson.com",
@@ -25,3 +26,15 @@ client.interceptors.request.use((config) => {
   }
   return config
 })
+
+// Give every failed request a friendly message, and send the user to log in on 401
+client.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    error.userMessage = getErrorMessage(error)
+    if (error.response?.status === 401) {
+      window.location.href = "/login.html"
+    }
+    return Promise.reject(error)
+  }
+)
